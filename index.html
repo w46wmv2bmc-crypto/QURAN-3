@@ -1479,45 +1479,40 @@ async function loadPrayerTimes() {
 // بۆ زیادکردنی دەنگی ڕاستەقینەی بانگ، پێویستە لینکی
 // فایلەکانی MP3 دابنرێت. هیچ لینکی ساختە دانەنراوە.
 
+
 const adhanAudioUrls = {
-  Fajr: "",
-  Dhuhr: "",
-  Asr: "",
-  Maghrib: "",
-  Isha: ""
+  Fajr: "Bang1.mp3",
+  Dhuhr: "Bang2.mp3",
+  Asr: "Bang3.mp3",
+  Maghrib: "Bang1%202.mp3",
+  Isha: "Bang2%202.mp3"
 };
 
 function playAdhan(name, button) {
   const url = adhanAudioUrls[name];
 
   if (!url) {
-    alert(
-      "دەنگی بانگ بۆ ئەم نوێژە هێشتا دانەنراوە. پێویستە فایلی MP3 زیاد بکرێت."
-    );
+    alert("فایلی دەنگ بەردەست نییە");
     return;
   }
 
-  adhanAudio.pause();
-  adhanAudio.currentTime = 0;
-  adhanAudio.src = url;
-
-  if (currentAdhanButton) {
-    currentAdhanButton.textContent = "▶️ پەخشکردن";
+  if (currentAdhanButton === button && !adhanAudio.paused) {
+    stopAdhan();
+    return;
   }
 
+  stopAdhan();
+
+  adhanAudio.src = url;
   currentAdhanButton = button;
   button.textContent = "⏸️ وەستان";
 
   adhanAudio.play().catch(() => {
-    alert("نەتوانرا دەنگی بانگ پەخش بکرێت.");
-    button.textContent = "▶️ پەخشکردن";
-    currentAdhanButton = null;
+    alert("نەتوانرا دەنگی بانگ پەخش بکرێت");
+    stopAdhan();
   });
 
-  adhanAudio.onended = () => {
-    button.textContent = "▶️ پەخشکردن";
-    currentAdhanButton = null;
-  };
+  adhanAudio.onended = stopAdhan;
 }
 
 function stopAdhan() {
@@ -1529,6 +1524,7 @@ function stopAdhan() {
     currentAdhanButton = null;
   }
 }
+
 
 // ===============================
 // قیبلە
