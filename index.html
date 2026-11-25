@@ -345,170 +345,80 @@ select{
 
 <main>
 
+
 <section id="home">
- <div class="home-card">
-  <div class="symbol">📖</div>
-  <h2>قورئانی پیرۆز</h2>
-  <p>خوێندنەوە، وەرگێڕانی کوردی و گوێگرتن</p>
-  <button onclick="showPage('quran')">کردنەوەی قورئان</button>
+
+ <div class="home-hero">
+  <div class="hero-overlay">
+   <div class="hero-moon">☾</div>
+   <p class="hero-small">بە ناوی خوای میهرەبان</p>
+   <h1>قورئانی پیرۆز</h1>
+   <p>ڕێگای ڕووناکی و ئارامی دڵ</p>
+   <div class="hero-decoration">✦ ۞ ✦</div>
+  </div>
  </div>
 
- <div class="home-card">
-  <div class="symbol">📿</div>
-  <h2>تەسبیحات</h2>
-  <p>پێنج جۆر زیکر لەگەڵ ژمێرەر</p>
-  <button onclick="showPage('tasbih')">کردنەوەی تەسبیحات</button>
+ <div class="daily-verse">
+  <div class="verse-title">✨ ئایەتی ڕۆژ</div>
+  <div class="verse-arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+  <p>بێگومان لەگەڵ سەختی ئاسانیش هەیە</p>
+  <span>سورەتی ئینشیراح - ئایەتی ٦</span>
  </div>
 
- <div class="home-card">
-  <div class="symbol">🌅</div>
-  <h2>زیکری بەیانی</h2>
-  <p>زیکر و دوعاکانی بەیانی</p>
-  <button onclick="showPage('morning')">زیکری بەیانی</button>
- </div>
+ <h2 class="home-section-title">بەشەکانی ئەپ</h2>
 
- <div class="home-card">
-  <div class="symbol">🌙</div>
-  <h2>زیکری ئێواران</h2>
-  <p>زیکر و دوعاکانی ئێواران</p>
-  <button onclick="showPage('evening')">زیکری ئێواران</button>
- </div>
+ <div class="home-grid">
 
- <div class="home-card">
-  <div class="symbol">🕌</div>
-  <h2>بانگی پێنج نوێژ</h2>
-  <p>کاتەکانی نوێژ و گوێگرتن لە بانگ</p>
-  <button onclick="showPage('adhan')">کردنەوەی بانگ</button>
- </div>
-
- <div class="home-card">
-  <div class="symbol">🧭</div>
-  <h2>قیبلەنما</h2>
-  <p>ئاراستەی کەعبەی پیرۆز</p>
-  <button onclick="showPage('qibla')">کردنەوەی قیبلەنما</button>
- </div>
-
- <div class="ad-banner">شوێنی بانەری ڕیکلام</div>
-</section>
-
-<section id="quran" class="hidden">
- <button class="back" onclick="showPage('home')">⬅ پەڕەی سەرەکی</button>
- <h2 class="page-title">📖 سوورەتەکانی قورئان</h2>
- <input id="search" placeholder="گەڕان بە ناوی سوورەت...">
- <div id="message">تکایە چاوەڕێ بکە...</div>
- <div id="list"></div>
-
- <section id="reader" class="hidden">
-  <button class="back" id="back">⬅ گەڕانەوە بۆ سوورەتەکان</button>
-  <h2 id="surahTitle" class="page-title"></h2>
   <div class="home-card">
-   <h3>🎙️ هەڵبژاردنی قاری</h3>
-   <select id="reciterSelect">
-    <option value="ar.alafasy">میشاری ئەلعەفاسی</option>
-    <option value="ar.sudais">عەبدولڕەحمان ئەلسودەیس</option>
-    <option value="ar.shuraim">سعود ئەلشورەیم</option>
-    <option value="ar.abdulbasit">عەبدولباسط عەبدولسەمەد</option>
-    <option value="ar.husary">مەحمود ئەلحوسەری</option>
-    <option value="ar.minshawi">محەمەد ئەلمنشاوی</option>
-   </select>
+   <div class="symbol">📖</div>
+   <h2>قورئانی پیرۆز</h2>
+   <p>خوێندنەوە و گوێگرتن</p>
+   <button onclick="showPage('quran')">کردنەوە</button>
   </div>
-  <div id="verses"></div>
- </section>
-</section>
 
-<section id="tasbih" class="hidden">
- <button class="back" onclick="showPage('home')">⬅ پەڕەی سەرەکی</button>
- <h2 class="page-title">📿 تەسبیحات</h2>
- <div id="tasbihList"></div>
-</section>
+  <div class="home-card">
+   <div class="symbol">📿</div>
+   <h2>تەسبیحات</h2>
+   <p>پێنج جۆر زیکر</p>
+   <button onclick="showPage('tasbih')">کردنەوە</button>
+  </div>
 
-<section id="morning" class="hidden">
- <button class="back" onclick="showPage('home')">⬅ پەڕەی سەرەکی</button>
- <h2 class="page-title">🌅 زیکری بەیانی</h2>
- <p style="text-align:center;color:#e8d59e">زیکرەکان بخوێنەوە و ژمارەکەیان تەواو بکە</p>
- <div id="morningList"></div>
-</section>
+  <div class="home-card">
+   <div class="symbol">🌅</div>
+   <h2>زیکری بەیانی</h2>
+   <p>زیکر و دوعاکان</p>
+   <button onclick="showPage('morning')">کردنەوە</button>
+  </div>
 
-<section id="evening" class="hidden">
- <button class="back" onclick="showPage('home')">⬅ پەڕەی سەرەکی</button>
- <h2 class="page-title">🌙 زیکری ئێواران</h2>
- <p style="text-align:center;color:#e8d59e">زیکرەکان بخوێنەوە و ژمارەکەیان تەواو بکە</p>
- <div id="eveningList"></div>
-</section>
+  <div class="home-card">
+   <div class="symbol">🌙</div>
+   <h2>زیکری ئێواران</h2>
+   <p>زیکر و دوعاکان</p>
+   <button onclick="showPage('evening')">کردنەوە</button>
+  </div>
 
-<section id="adhan" class="hidden">
- <button class="back" onclick="showPage('home')">⬅ پەڕەی سەرەکی</button>
- <h2 class="page-title">🕌 بانگی پێنج نوێژ</h2>
- <p style="text-align:center;color:#e8d59e">کاتەکانی نوێژ بە شوێنی مۆبایلەکەت</p>
+  <div class="home-card">
+   <div class="symbol">🕌</div>
+   <h2>بانگی نوێژ</h2>
+   <p>کاتەکانی نوێژ و بانگ</p>
+   <button onclick="showPage('adhan')">کردنەوە</button>
+  </div>
 
- <div class="home-card">
-  <p id="prayerDate">چاوەڕێ بکە...</p>
-  <div id="prayerTimes">کاتەکانی نوێژ بار دەکرێن...</div>
-  <button onclick="loadPrayerTimes()">📍 دیاریکردنی شوێن و نوێکردنەوە</button>
+  <div class="home-card">
+   <div class="symbol">🧭</div>
+   <h2>قیبلەنما</h2>
+   <p>ئاراستەی کەعبەی پیرۆز</p>
+   <button onclick="showPage('qibla')">کردنەوە</button>
+  </div>
+
  </div>
 
- <div class="home-card">
-  <h3>🕌 گوێگرتن لە بانگی پێنج نوێژ</h3>
-  <p>بانگی تۆمارکراوی هەر نوێژێک هەڵبژێرە</p>
-  <button class="adhan-play" onclick="playAdhan('Fajr',this)">🌅 بانگی بەیانی</button>
-  <button class="adhan-play" onclick="playAdhan('Dhuhr',this)">☀️ بانگی نیوەڕۆ</button>
-  <button class="adhan-play" onclick="playAdhan('Asr',this)">🌤 بانگی عەسر</button>
-  <button class="adhan-play" onclick="playAdhan('Maghrib',this)">🌇 بانگی مەغریب</button>
-  <button class="adhan-play" onclick="playAdhan('Isha',this)">🌙 بانگی عیشا</button>
-  <button onclick="stopAdhan()">⏹ وەستاندنی بانگ</button>
- </div>
  <div class="ad-banner">شوێنی بانەری ڕیکلام</div>
-</section>
 
-<section id="qibla" class="hidden">
-  <button class="back" onclick="showPage('home')">⬅ پەڕەی سەرەکی</button>
-
-  <h2 class="page-title">🧭 قیبلەنما</h2>
-
-  <div class="home-card qibla-card">
-    <p class="qibla-subtitle">ئاراستەی قیبڵە بۆ کەعبەی پیرۆز</p>
-
-    <div id="qiblaCompass" class="qibla-compass">
-      <div class="compass-ring">
-        <span class="north-label">N</span>
-        <span class="south-label">S</span>
-        <span class="east-label">E</span>
-        <span class="west-label">W</span>
-        <div class="compass-ticks"></div>
-      </div>
-
-      <span id="qiblaArrow">▲</span>
-      <div class="kaaba-center">🕋</div>
-    </div>
-
-    <div class="qibla-degree-box">
-      <h2 id="qiblaDegree">—°</h2>
-      <p>پلەی ئاراستەی قیبڵە</p>
-    </div>
-
-    <p id="qiblaMessage">شوێنەکەت دیاری نەکراوە</p>
-
-    <button onclick="getQibla()">📍 دیاریکردنی شوێن</button>
-    <button onclick="enableCompass()">🧭 چالاککردنی کۆمپاس</button>
-  </div>
-</section>
-
-<section id="settings" class="hidden">
- <button class="back" onclick="showPage('home')">⬅ پەڕەی سەرەکی</button>
- <h2 class="page-title">⚙️ Settings</h2>
- <div class="setting-option">
-  <h3>📿 دەنگی زیکری بەیانی و ئێواران</h3>
-  <label><input type="checkbox" id="adhkarSound"> چالاککردنی دەنگی زیکر</label>
+ <div class="home-settings">
+  <button onclick="showPage('settings')">⚙️ ڕێکخستنەکان</button>
  </div>
- <div class="setting-option">
-  <h3>🕌 دەنگی بانگ</h3>
-  <label><input type="checkbox" id="adhanSound"> چالاککردنی دەنگی بانگ</label>
- </div>
- <div class="setting-option">
-  <h3>📞 زانیاری دروستکەر</h3>
-  <p>Ahmad Suleman Masih</p>
-  <p dir="ltr">07518864088</p>
- </div>
+
 </section>
 
 </main>
