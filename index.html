@@ -330,6 +330,271 @@ select{
   line-height: 1.8;
   margin: 15px 0;
 }
+ 
+/* =================================
+   QURAN 3 - PREMIUM 4K HOME DESIGN
+================================= */
+
+:root {
+  --gold: #e7c675;
+  --gold-light: #fff0bd;
+  --green-dark: #031710;
+  --green-main: #082d21;
+  --green-card: #104533;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(37,120,82,.38), transparent 48%),
+    radial-gradient(circle at 100% 35%, rgba(183,143,55,.09), transparent 30%),
+    linear-gradient(145deg,#020e0a,#06271c 48%,#020e0a);
+  background-attachment: fixed;
+}
+
+header {
+  position: relative;
+  overflow: hidden;
+  padding: 65px 18px 38px;
+  min-height: 285px;
+  border: 0;
+  border-bottom: 1px solid rgba(231,198,117,.65);
+  background:
+    radial-gradient(ellipse at 50% 110%,rgba(210,168,76,.22),transparent 60%),
+    linear-gradient(145deg,#104a35,#031810 75%);
+  box-shadow: 0 12px 40px #0009;
+}
+
+header::before {
+  content: "۞";
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 190px;
+  color: rgba(231,198,117,.055);
+  pointer-events: none;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(231,198,117,.18);
+  border-radius: 50%;
+  left: 50%;
+  top: 35px;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 15px rgba(231,198,117,.025),
+              0 0 0 30px rgba(231,198,117,.02);
+  pointer-events: none;
+}
+
+header > * {
+  position: relative;
+  z-index: 2;
+}
+
+header h1 {
+  font-family: "Amiri Quran",serif;
+  font-size: clamp(34px,9vw,49px);
+  margin: 12px 0;
+  color: var(--gold-light);
+  text-shadow: 0 0 22px rgba(231,198,117,.3);
+}
+
+header p {
+  font-size: 14px;
+  color: #e8d8aa;
+  line-height: 2;
+}
+
+.top-setting {
+  top: 12px;
+  right: 12px;
+  background: rgba(231,198,117,.13);
+  color: var(--gold-light);
+  border: 1px solid rgba(231,198,117,.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 30px;
+}
+
+#home {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 15px 12px 25px;
+}
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 5px auto 23px;
+  padding: 28px 20px;
+  text-align: center;
+  border: 1px solid rgba(231,198,117,.65);
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(222,183,96,.2),transparent 65%),
+    linear-gradient(145deg,#14543c,#06251a 75%);
+  box-shadow: 0 12px 35px #0008,
+              inset 0 1px rgba(255,255,255,.08);
+}
+
+.home-hero::before {
+  content: "۞";
+  position: absolute;
+  font-size: 150px;
+  color: rgba(231,198,117,.07);
+  top: -35px;
+  right: -25px;
+}
+
+.home-hero::after {
+  content: "۞";
+  position: absolute;
+  font-size: 150px;
+  color: rgba(231,198,117,.06);
+  bottom: -55px;
+  left: -25px;
+}
+
+.home-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero .hero-small {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.home-hero h2 {
+  font-family: "Amiri Quran",serif;
+  font-size: 34px;
+  color: var(--gold-light);
+  margin: 12px 0;
+}
+
+.home-hero p {
+  color: #e6d9b5;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.home-hero .hero-symbol {
+  font-size: 48px;
+  margin-bottom: 5px;
+  filter: drop-shadow(0 0 12px rgba(231,198,117,.4));
+}
+
+.home-hero button {
+  min-width: 190px;
+  border-radius: 30px;
+  padding: 13px 25px;
+  margin-top: 10px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.home-grid .home-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 190px;
+  margin: 0;
+  padding: 19px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(231,198,117,.48);
+  border-radius: 21px;
+  background:
+    linear-gradient(145deg,rgba(22,86,61,.96),rgba(4,29,20,.98));
+  box-shadow: 0 8px 22px rgba(0,0,0,.35),
+              inset 0 1px rgba(255,255,255,.07);
+  transition: transform .2s ease,border-color .2s ease;
+}
+
+.home-grid .home-card:active {
+  transform: scale(.97);
+  border-color: var(--gold-light);
+}
+
+.home-grid .symbol {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  margin: 0 auto 10px;
+  font-size: 32px;
+  background: rgba(231,198,117,.12);
+  border: 1px solid rgba(231,198,117,.28);
+  box-shadow: 0 0 20px rgba(231,198,117,.08);
+}
+
+.home-grid h2 {
+  color: var(--gold-light);
+  font-size: 17px;
+  margin: 5px 0;
+}
+
+.home-grid p {
+  color: #d9d4bc;
+  font-size: 11px;
+  line-height: 1.9;
+  min-height: 38px;
+  margin: 3px 0 9px;
+}
+
+.home-grid button {
+  width: 95%;
+  padding: 10px 5px;
+  margin: 3px 0 0;
+  border-radius: 12px;
+  font-size: 12px;
+  background: linear-gradient(135deg,#f2dc9c,#c39a48);
+  box-shadow: 0 4px 12px #0005;
+}
+
+.ad-banner {
+  background: rgba(7,36,26,.85);
+  border: 1px dashed rgba(231,198,117,.55);
+  border-radius: 14px;
+  color: #d9c58b;
+  margin: 22px auto 5px;
+}
+
+footer {
+  background: rgba(2,17,11,.65);
+  border-top: 1px solid rgba(231,198,117,.35);
+  line-height: 2;
+}
+
+@media(max-width:360px) {
+  .home-grid {
+    gap: 9px;
+  }
+  .home-grid .home-card {
+    min-height: 180px;
+    padding: 13px 7px;
+  }
+  .home-grid h2 {
+    font-size: 15px;
+  }
+}
+
+button, .home-card {
+  -webkit-tap-highlight-color: transparent;
+}
+
 </style>
 </head>
 <body>
