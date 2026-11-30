@@ -1009,36 +1009,11 @@ let appLanguage =
   localStorage.getItem("appLanguage") || "ku";
 
 
-
 function applyStaticTranslations() {
-  const dictionary = uiTranslations[appLanguage];
-  if (!dictionary) return;
-
-  const walker = document.createTreeWalker(
-    document.body,
-    NodeFilter.SHOW_TEXT
-  );
-
-  let node;
-  while (node = walker.nextNode()) {
-    const original = node.nodeValue.trim();
-
-    if (dictionary[original]) {
-      node.nodeValue = node.nodeValue.replace(
-        original,
-        dictionary[original]
-      );
-    }
-  }
-
-  const search = document.getElementById("search");
-  if (search) {
-    search.placeholder =
-      appLanguage === "ar"
-        ? "ابحث عن اسم السورة..."
-        : "Search surah name...";
-  }
+  return;
 }
+
+  
 function setAppLanguage(language) {
   appLanguage = language;
 
