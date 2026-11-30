@@ -999,6 +999,39 @@ function showPage(id) {
 window.showPage = showPage;
 
 // ===============================
+// سیستەمی زمانی ئەپ
+// ===============================
+
+const appLanguageSelect =
+  document.getElementById("appLanguage");
+
+let appLanguage =
+  localStorage.getItem("appLanguage") || "ku";
+
+function setAppLanguage(language) {
+  appLanguage = language;
+
+  localStorage.setItem("appLanguage", language);
+
+  document.documentElement.lang = language;
+
+  document.documentElement.dir =
+    language === "en" ? "ltr" : "rtl";
+
+  if (appLanguageSelect) {
+    appLanguageSelect.value = language;
+  }
+}
+
+if (appLanguageSelect) {
+  appLanguageSelect.addEventListener("change", () => {
+    setAppLanguage(appLanguageSelect.value);
+  });
+}
+
+setAppLanguage(appLanguage);
+
+// ===============================
 // ڕێکخستنەکان
 // ===============================
 
