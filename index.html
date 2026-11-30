@@ -823,23 +823,113 @@ button, .home-card {
   </div>
 </section>
 
+
 <section id="settings" class="hidden">
- <button class="back" onclick="showPage('home')">⬅ پەڕەی سەرەکی</button>
- <h2 class="page-title">⚙️ Settings</h2>
- <div class="setting-option">
-  <h3>📿 دەنگی زیکری بەیانی و ئێواران</h3>
-  <label><input type="checkbox" id="adhkarSound"> چالاککردنی دەنگی زیکر</label>
- </div>
- <div class="setting-option">
-  <h3>🕌 دەنگی بانگ</h3>
-  <label><input type="checkbox" id="adhanSound"> چالاککردنی دەنگی بانگ</label>
- </div>
- <div class="setting-option">
-  <h3>📞 زانیاری دروستکەر</h3>
-  <p>Ahmad Suleman Masih</p>
-  <p dir="ltr">07518864088</p>
- </div>
+
+  <button class="back" onclick="showPage('home')">
+    ⬅ پەڕەی سەرەکی
+  </button>
+
+  <h2 class="page-title">⚙️ ڕێکخستنەکان</h2>
+  <p style="text-align:center;color:#d8c58e">
+    ئەپەکەت بە ئارەزووی خۆت ڕێک بخە
+  </p>
+
+  <!-- دەنگی زیکر -->
+  <div class="setting-option">
+    <h3>📿 دەنگی زیکری بەیانی و ئێواران</h3>
+    <label>
+      <input type="checkbox" id="adhkarSound">
+      چالاککردنی دەنگی زیکر
+    </label>
+  </div>
+
+  <!-- دەنگی بانگ -->
+  <div class="setting-option">
+    <h3>🕌 دەنگی بانگ</h3>
+    <label>
+      <input type="checkbox" id="adhanSound">
+      چالاککردنی دەنگی بانگ
+    </label>
+  </div>
+
+  <!-- ئاگادارکردنەوە -->
+  <div class="setting-option">
+    <h3>🔔 ئاگادارکردنەوەی کاتی نوێژ</h3>
+    <label>
+      <input type="checkbox" id="prayerNotifications">
+      چالاککردنی ئاگادارکردنەوە
+    </label>
+  </div>
+
+  <!-- قەبارەی نووسین -->
+  <div class="setting-option">
+    <h3>📖 قەبارەی نووسینی قورئان</h3>
+    <label for="quranFontSize">قەبارەی نووسین</label>
+    <select id="quranFontSize">
+      <option value="24">بچووک</option>
+      <option value="30" selected>مامناوەند</option>
+      <option value="36">گەورە</option>
+      <option value="42">زۆر گەورە</option>
+    </select>
+  </div>
+
+  <!-- پاراستنی دوا ئایەت -->
+  <div class="setting-option">
+    <h3>🔖 پاراستنی شوێنی خوێندنەوە</h3>
+    <label>
+      <input type="checkbox" id="saveLastAyah" checked>
+      پاراستنی دوا ئایەتی خوێندراوە
+    </label>
+  </div>
+
+  <!-- جۆری دەنگ -->
+  <div class="setting-option">
+    <h3>🔊 هەڵبژاردنی جۆری دەنگ</h3>
+    <label for="adhanVoice">دەنگی بانگ</label>
+    <select id="adhanVoice">
+      <option value="Bang1">دەنگی بانگی یەکەم</option>
+      <option value="Bang2">دەنگی بانگی دووەم</option>
+      <option value="Bang3">دەنگی بانگی سێیەم</option>
+    </select>
+  </div>
+
+  <!-- زمان -->
+  <div class="setting-option">
+    <h3>🌐 زمان</h3>
+    <select id="appLanguage">
+      <option value="ku" selected>کوردی</option>
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <!-- شێوازی ڕووناکی -->
+  <div class="setting-option">
+    <h3>🌗 شێوازی دەرکەوتن</h3>
+    <select id="appTheme">
+      <option value="dark" selected>🌙 تاریک</option>
+      <option value="light">☀️ ڕووناک</option>
+    </select>
+  </div>
+
+  <!-- زانیاری ئەپ -->
+  <div class="setting-option">
+    <h3>ℹ️ دەربارەی ئەپەکە</h3>
+    <p>قورئانی پیرۆز</p>
+    <p>خوێندنەوە، وەرگێڕان، زیکر، بانگ و قیبلەنما</p>
+    <p>وەشان: 1.0</p>
+  </div>
+
+  <!-- زانیاری دروستکەر -->
+  <div class="setting-option">
+    <h3>👨‍💻 دروستکەری ئەپ</h3>
+    <p>Ahmad Suleman Masih</p>
+    <p dir="ltr">07518864088</p>
+  </div>
+
 </section>
+
 
 </main>
 
