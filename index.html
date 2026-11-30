@@ -1604,7 +1604,8 @@ async function openSurah(surah) {
 const arabic = document.createElement("p");
 arabic.className = "ayah-text quran-text";
 arabic.textContent = ayah.text;
-arabic.style.fontSize = "27px";
+arabic.style.fontSize =
+  (localStorage.getItem("quranFontSize") || "30") + "px";
 arabic.style.lineHeight = "2.5";
 arabic.style.textAlign = "center";
 arabic.style.direction = "rtl";
@@ -2180,7 +2181,36 @@ setInterval(checkPrayerNotifications, 30000);
 // ===============================
 // دەستپێکردنی ئەپ
 // ===============================
+// ===============================
+// قەبارەی نووسینی قورئان
+// ===============================
 
+const quranFontSizeSetting =
+  document.getElementById("quranFontSize");
+
+function applyQuranFontSize(size) {
+  document.querySelectorAll("#verses .quran-text")
+    .forEach(item => {
+      item.style.fontSize = size + "px";
+    });
+}
+
+if (quranFontSizeSetting) {
+  const savedSize =
+    localStorage.getItem("quranFontSize") || "30";
+
+  quranFontSizeSetting.value = savedSize;
+  applyQuranFontSize(savedSize);
+
+  quranFontSizeSetting.addEventListener("change", () => {
+    localStorage.setItem(
+      "quranFontSize",
+      quranFontSizeSetting.value
+    );
+
+    applyQuranFontSize(quranFontSizeSetting.value);
+  });
+}
 showPage("home");
 
 // ===============================
