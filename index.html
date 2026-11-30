@@ -1008,6 +1008,166 @@ const appLanguageSelect =
 let appLanguage =
   localStorage.getItem("appLanguage") || "ku";
 
+const uiTranslations = {
+  ar: {
+    "قورئانی پیرۆز": "القرآن الكريم",
+    "سوورەتەکانی قورئان": "سور القرآن الكريم",
+    "پەڕەی سەرەکی": "الصفحة الرئيسية",
+    "گەڕانەوە بۆ سوورەتەکان": "العودة إلى السور",
+    "گەڕان بە ناوی سوورەت...": "ابحث عن اسم السورة...",
+    "تکایە چاوەڕێ بکە...": "يرجى الانتظار...",
+    "ئایەت": "آية",
+    "تەسبیحات": "التسبيح",
+    "زیکری بەیانی": "أذكار الصباح",
+    "زیکری ئێواران": "أذكار المساء",
+    "زیکرەکان بخوێنەوە و ژمارەکەیان تەواو بکە": "اقرأ الأذكار وأكمل عددها",
+    "بانگی پێنج نوێژ": "أذان الصلوات الخمس",
+    "کاتەکانی نوێژ بە شوێنی مۆبایلەکەت": "مواقيت الصلاة حسب موقعك",
+    "دیاریکردنی شوێن و نوێکردنەوە": "تحديد الموقع والتحديث",
+    "گوێگرتن لە بانگی پێنج نوێژ": "الاستماع إلى أذان الصلوات الخمس",
+    "بانگی بەیانی": "أذان الفجر",
+    "بانگی نیوەڕۆ": "أذان الظهر",
+    "بانگی عەسر": "أذان العصر",
+    "بانگی مەغریب": "أذان المغرب",
+    "بانگی عیشا": "أذان العشاء",
+    "وەستاندنی بانگ": "إيقاف الأذان",
+    "قیبلەنما": "اتجاه القبلة",
+    "ئاراستەی قیبڵە بۆ کەعبەی پیرۆز": "اتجاه القبلة نحو الكعبة المشرفة",
+    "پلەی ئاراستەی قیبڵە": "درجة اتجاه القبلة",
+    "شوێنەکەت دیاری نەکراوە": "لم يتم تحديد موقعك",
+    "دیاریکردنی شوێن": "تحديد الموقع",
+    "چالاککردنی کۆمپاس": "تشغيل البوصلة",
+    "ڕێکخستنەکان": "الإعدادات",
+    "دەنگی زیکری بەیانی و ئێواران": "صوت أذكار الصباح والمساء",
+    "چالاککردنی دەنگی زیکر": "تفعيل صوت الأذكار",
+    "دەنگی بانگ": "صوت الأذان",
+    "چالاککردنی دەنگی بانگ": "تفعيل صوت الأذان",
+    "ئاگادارکردنەوەی کاتی نوێژ": "تنبيهات أوقات الصلاة",
+    "چالاککردنی ئاگادارکردنەوە": "تفعيل التنبيهات",
+    "قەبارەی نووسینی قورئان": "حجم خط القرآن",
+    "قەبارەی نووسین": "حجم الخط",
+    "بچووک": "صغير",
+    "مامناوەند": "متوسط",
+    "گەورە": "كبير",
+    "زۆر گەورە": "كبير جداً",
+    "پاراستنی شوێنی خوێندنەوە": "حفظ موضع القراءة",
+    "پاراستنی دوا ئایەتی خوێندراوە": "حفظ آخر آية تمت قراءتها",
+    "هەڵبژاردنی جۆری دەنگ": "اختيار نوع الصوت",
+    "دەنگی بانگی یەکەم": "صوت الأذان الأول",
+    "دەنگی بانگی دووەم": "صوت الأذان الثاني",
+    "دەنگی بانگی سێیەم": "صوت الأذان الثالث",
+    "زمان": "اللغة",
+    "کوردی": "الكردية",
+    "شێوازی دەرکەوتن": "المظهر",
+    "تاریک": "داكن",
+    "ڕووناک": "فاتح",
+    "دەربارەی ئەپەکە": "حول التطبيق",
+    "خوێندنەوە، وەرگێڕان، زیکر، بانگ و قیبلەنما": "القراءة والترجمة والأذكار والأذان والقبلة",
+    "دروستکەری ئەپ": "مطور التطبيق",
+    "هەڵبژاردنی قاری": "اختيار القارئ",
+    "زیادکردن": "إضافة",
+    "سفرکردن": "إعادة ضبط",
+    "گوێگرتن": "استماع",
+    "دەنگی ئەم ئایەتە": "صوت هذه الآية",
+    "دەنگی خوێندنەوە": "صوت التلاوة",
+    "پاراستنی ئەم ئایەتە": "حفظ هذه الآية",
+    "بە ناوی خوای میهرەبان": "بسم الله الرحمن الرحيم"
+  },
+  en: {
+    "قورئانی پیرۆز": "The Holy Quran",
+    "سوورەتەکانی قورئان": "Quran Surahs",
+    "پەڕەی سەرەکی": "Home",
+    "گەڕانەوە بۆ سوورەتەکان": "Back to Surahs",
+    "گەڕان بە ناوی سوورەت...": "Search surah name...",
+    "تکایە چاوەڕێ بکە...": "Please wait...",
+    "ئایەت": "Verses",
+    "تەسبیحات": "Tasbih",
+    "زیکری بەیانی": "Morning Dhikr",
+    "زیکری ئێواران": "Evening Dhikr",
+    "زیکرەکان بخوێنەوە و ژمارەکەیان تەواو بکە": "Read the dhikr and complete the count",
+    "بانگی پێنج نوێژ": "Prayer Adhan",
+    "کاتەکانی نوێژ بە شوێنی مۆبایلەکەت": "Prayer times based on your location",
+    "دیاریکردنی شوێن و نوێکردنەوە": "Set location and refresh",
+    "گوێگرتن لە بانگی پێنج نوێژ": "Listen to the five prayer adhans",
+    "بانگی بەیانی": "Fajr Adhan",
+    "بانگی نیوەڕۆ": "Dhuhr Adhan",
+    "بانگی عەسر": "Asr Adhan",
+    "بانگی مەغریب": "Maghrib Adhan",
+    "بانگی عیشا": "Isha Adhan",
+    "وەستاندنی بانگ": "Stop Adhan",
+    "قیبلەنما": "Qibla Direction",
+    "ئاراستەی قیبڵە بۆ کەعبەی پیرۆز": "Direction of the Holy Kaaba",
+    "پلەی ئاراستەی قیبڵە": "Qibla direction degree",
+    "شوێنەکەت دیاری نەکراوە": "Your location is not set",
+    "دیاریکردنی شوێن": "Set Location",
+    "چالاککردنی کۆمپاس": "Enable Compass",
+    "ڕێکخستنەکان": "Settings",
+    "دەنگی زیکری بەیانی و ئێواران": "Morning and Evening Dhikr Audio",
+    "چالاککردنی دەنگی زیکر": "Enable Dhikr Audio",
+    "دەنگی بانگ": "Adhan Audio",
+    "چالاککردنی دەنگی بانگ": "Enable Adhan Audio",
+    "ئاگادارکردنەوەی کاتی نوێژ": "Prayer Time Notifications",
+    "چالاککردنی ئاگادارکردنەوە": "Enable Notifications",
+    "قەبارەی نووسینی قورئان": "Quran Font Size",
+    "قەبارەی نووسین": "Font Size",
+    "بچووک": "Small",
+    "مامناوەند": "Medium",
+    "گەورە": "Large",
+    "زۆر گەورە": "Extra Large",
+    "پاراستنی شوێنی خوێندنەوە": "Save Reading Position",
+    "پاراستنی دوا ئایەتی خوێندراوە": "Save Last Read Verse",
+    "هەڵبژاردنی جۆری دەنگ": "Choose Audio Type",
+    "دەنگی بانگی یەکەم": "Adhan Sound 1",
+    "دەنگی بانگی دووەم": "Adhan Sound 2",
+    "دەنگی بانگی سێیەم": "Adhan Sound 3",
+    "زمان": "Language",
+    "کوردی": "Kurdish",
+    "شێوازی دەرکەوتن": "Appearance",
+    "تاریک": "Dark",
+    "ڕووناک": "Light",
+    "دەربارەی ئەپەکە": "About the App",
+    "خوێندنەوە، وەرگێڕان، زیکر، بانگ و قیبلەنما": "Reading, translation, dhikr, adhan and Qibla",
+    "دروستکەری ئەپ": "App Developer",
+    "هەڵبژاردنی قاری": "Choose Reciter",
+    "زیادکردن": "Add",
+    "سفرکردن": "Reset",
+    "گوێگرتن": "Listen",
+    "دەنگی ئەم ئایەتە": "Play This Verse",
+    "دەنگی خوێندنەوە": "Play Recitation",
+    "پاراستنی ئەم ئایەتە": "Save This Verse",
+    "بە ناوی خوای میهرەبان": "In the name of Allah, the Most Merciful"
+  }
+};
+
+function applyStaticTranslations() {
+  const dictionary = uiTranslations[appLanguage];
+  if (!dictionary) return;
+
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let node;
+  while (node = walker.nextNode()) {
+    const original = node.nodeValue.trim();
+
+    if (dictionary[original]) {
+      node.nodeValue = node.nodeValue.replace(
+        original,
+        dictionary[original]
+      );
+    }
+  }
+
+  const search = document.getElementById("search");
+  if (search) {
+    search.placeholder =
+      appLanguage === "ar"
+        ? "ابحث عن اسم السورة..."
+        : "Search surah name...";
+  }
+}
 function setAppLanguage(language) {
   appLanguage = language;
 
@@ -1018,9 +1178,11 @@ function setAppLanguage(language) {
   document.documentElement.dir =
     language === "en" ? "ltr" : "rtl";
 
-  if (appLanguageSelect) {
+    if (appLanguageSelect) {
     appLanguageSelect.value = language;
   }
+
+  applyStaticTranslations();
 }
 
 if (appLanguageSelect) {
@@ -1034,6 +1196,7 @@ setAppLanguage(appLanguage);
 // ===============================
 // ڕێکخستنەکان
 // ===============================
+
 
 const adhkarSetting = document.getElementById("adhkarSound");
 const adhanSetting = document.getElementById("adhanSound");
