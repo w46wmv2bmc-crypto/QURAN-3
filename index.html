@@ -1481,6 +1481,7 @@ if (reciterSelect && savedReciter) {
 
 let allSurahs = [];
 
+
 async function loadSurahs() {
   const list = document.getElementById("list");
   const message = document.getElementById("message");
@@ -1501,12 +1502,29 @@ async function loadSurahs() {
     if (message) message.textContent = "";
 
     displaySurahs(allSurahs);
+
+    const setting = document.getElementById("saveLastAyah");
+    const savedSurah = localStorage.getItem("lastReadSurah");
+
+    if ((!setting || setting.checked) && savedSurah) {
+      const surah = allSurahs.find(
+        item => item.number === Number(savedSurah)
+      );
+
+      if (surah) {
+        showPage("quran");
+        await openSurah(surah);
+      }
+    }
+
   } catch (error) {
+    console.log(error);
     if (message) {
       message.textContent = "کێشە لە پەیوەندی ئینتەرنێتدا هەیە. دووبارە هەوڵ بدە.";
     }
   }
 }
+
 
 
 
@@ -1674,7 +1692,28 @@ verses.appendChild(card);
     audioButton.onclick = () => playSurahAudio(surah, audioButton);
 
     verses.appendChild(audioButton);
+const setting = document.getElementById("saveLastAyah");
+const savedSurah = localStorage.getItem("lastReadSurah");
+const savedAyah = localStorage.getItem("lastReadAyah");
 
+if (
+  (!setting || setting.checked) &&
+  Number(savedSurah) === surah.number &&
+  savedAyah
+) {
+  setTimeout(() => {
+    const savedCard = document.getElementById(
+      "ayah-" + savedAyah
+    );
+
+    if (savedCard) {
+      savedCard.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+  }, 300);
+}
   } catch (error) {
     console.log(error);
     verses.textContent =
