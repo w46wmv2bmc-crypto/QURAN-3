@@ -1599,7 +1599,7 @@ async function openSurah(surah) {
 
       const card = document.createElement("div");
       card.className = "card";
-
+card.id = "ayah-" + ayah.numberInSurah;
       
 const arabic = document.createElement("p");
 arabic.className = "ayah-text quran-text";
@@ -1648,9 +1648,26 @@ arabic.style.direction = "rtl";
         }
       };
 
-      card.append(arabic, number, kurdish, ayahAudioButton);
-      verses.appendChild(card);
-    });
+      const saveButton = document.createElement("button");
+saveButton.textContent = "🔖 پاراستنی ئەم ئایەتە";
+
+saveButton.onclick = () => {
+  const setting = document.getElementById("saveLastAyah");
+
+  if (setting && !setting.checked) {
+    alert("پاراستنی شوێنی خوێندنەوە ناچالاکە");
+    return;
+  }
+
+  localStorage.setItem("lastReadSurah", surah.number);
+  localStorage.setItem("lastReadAyah", ayah.numberInSurah);
+
+  saveButton.textContent = "✅ ئایەتەکە پاشەکەوت کرا";
+};
+
+card.append(arabic, number, kurdish, ayahAudioButton, saveButton);
+verses.appendChild(card);
+});
 
     const audioButton = document.createElement("button");
     audioButton.textContent = "▶️ دەنگی خوێندنەوە";
