@@ -2312,6 +2312,18 @@ if (quranFontSizeSetting) {
 }
 showPage("home");
 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(registration => {
+        console.log("PWA چالاک بوو", registration);
+      })
+      .catch(error => {
+        console.error("PWA Error:", error);
+      });
+  });
+}
+
 // ===============================
 // کۆتایی کۆدەکە
 // ===============================
