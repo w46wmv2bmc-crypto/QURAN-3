@@ -1,0 +1,25 @@
+
+{
+  "name": "قورئانی پیرۆز",
+  "short_name": "قورئان",
+  "description": "قورئانی پیرۆز، خوێندنەوە و زیکر",
+  "lang": "ku",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#031b16",
+  "theme_color": "#063b2d",
+  "icons": [
+    {
+      "src": "IMG_6866.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "IMG_6866.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
