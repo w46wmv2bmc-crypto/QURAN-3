@@ -954,8 +954,15 @@ let currentAdhkarButton = null;
 let currentAdhanButton = null;
 let prayerData = null;
 let qiblaBearing = null;
-window.onerror = function(message, source, line) {
-  alert("هەڵەی کۆد: " + message + " | دێڕ: " + line);
+window.onerror = function(message, source, line, column, error) {
+  alert(
+    "هەڵەی کۆد: " + message +
+    "\nدێڕ: " + line +
+    "\nستوون: " + column +
+    "\nسەرچاوە: " + source
+  );
+
+  console.error("JavaScript Error:", error);
 };
 
 function showPage(id) {
