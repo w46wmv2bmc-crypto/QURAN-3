@@ -2021,24 +2021,123 @@ function showPrayerTimes(data) {
   const container = document.getElementById("prayerTimes");
   if (!container) return;
 
-  container.innerHTML = "";
+  if (window.prayerCountdownTimer) {
+    clearInterval(window.prayerCountdownTimer);
+  }
 
-  Object.keys(prayerNames).forEach(key => {
-    const time = data[key];
-    if (!time) return;
+  const keys = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
 
-    const row = document.createElement("div");
-    row.className = "card";
+  container.innerHTML = `
+    <div style="
+      background:linear-gradient(145deg,#063b2d,#021b15);
+      border:1px solid #c9a64b;
+      border-radius:18px;
+      padding:18px;
+      margin-bottom:16px;
+      text-align:center;
+      color:#fff4d2;
+    ">
+      <div style="font-size:15px;color:#e8d59e">
+        🕌 نوێژی داهاتوو
+      </div>
+      <h3 id="nextPrayerName" style="color:#e7c675;margin:12px 0">
+        چاوەڕێ بکە...
+      </h3>
+      <div id="prayerCountdown" style="
+        font-size:34px;
+        font-weight:bold;
+        color:#e7c675;
+        direction:ltr;
+        letter-spacing:2px;
+      ">00:00:00</div>
+      <small style="color:#e8d59e">ماوە تا کاتی نوێژی داهاتوو</small>
+    </div>
 
-    const name = document.createElement("h3");
+    <div id="prayerTimesGrid" style="
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+    "></div>
+  `;
+
+  const grid = document.getElementById("prayerTimesGrid");
+
+  keys.forEach(key => {
+    if (!data[key]) return;
+
+    const card = document.createElement("div");
+    card.style.cssText = `
+      background:linear-gradient(145deg,#0a382b,#041e17);
+      border:1px solid rgba(201,166,75,.65);
+      border-radius:14px;
+      padding:14px 8px;
+      text-align:center;
+      color:#fff4d2;
+    `;
+
+    const name = document.createElement("div");
     name.textContent = prayerNames[key];
+    name.style.cssText = "color:#e8d59e;font-size:15px;margin-bottom:8px";
 
-    const timeText = document.createElement("h2");
-    timeText.textContent = time;
+    const time = document.createElement("div");
+    time.textContent = String(data[key]).split(" ")[0];
+    time.style.cssText = "color:#e7c675;font-size:23px;font-weight:bold;direction:ltr";
 
-    row.append(name, timeText);
-    container.appendChild(row);
+    card.append(name, time);
+    grid.appendChild(card);
   });
+
+  function updatePrayerCountdown() {
+    const now = new Date();
+    let nextPrayer = null;
+
+    for (const key of keys) {
+      if (!data[key]) continue;
+
+      const parts = String(data[key]).split(" ")[0].split(":");
+      const hour = Number(parts[0]);
+      const minute = Number(parts[1]);
+
+      if (!Number.isFinite(hour) || !Number.isFinite(minute)) continue;
+
+      const prayerDate = new Date(now);
+      prayerDate.setHours(hour, minute, 0, 0);
+
+      if (prayerDate > now) {
+        nextPrayer = { key, date: prayerDate };
+        break;
+      }
+    }
+
+    if (!nextPrayer && data.Fajr) {
+      const parts = String(data.Fajr).split(" ")[0].split(":");
+      const tomorrow = new Date(now);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      tomorrow.setHours(Number(parts[0]), Number(parts[1]), 0, 0);
+
+      nextPrayer = { key: "Fajr", date: tomorrow };
+    }
+
+    const nameElement = document.getElementById("nextPrayerName");
+    const countdownElement = document.getElementById("prayerCountdown");
+
+    if (!nextPrayer || !nameElement || !countdownElement) return;
+
+    nameElement.textContent = prayerNames[nextPrayer.key];
+
+    const remaining = Math.max(0, nextPrayer.date - new Date());
+    const hours = Math.floor(remaining / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    countdownElement.textContent =
+      String(hours).padStart(2, "0") + ":" +
+      String(minutes).padStart(2, "0") + ":" +
+      String(seconds).padStart(2, "0");
+  }
+
+  updatePrayerCountdown();
+  window.prayerCountdownTimer = setInterval(updatePrayerCountdown, 1000);
 }
 
 async function loadPrayerTimes() {
