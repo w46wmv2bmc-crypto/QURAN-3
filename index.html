@@ -715,6 +715,30 @@ html[data-theme="light"] .ad-banner {
  .home-new .home-card h2{font-size:16px}
  .home-new .home-card p{font-size:12px}
 }
+.smart-back {
+  position: fixed;
+  top: 18px;
+  right: 16px;
+  z-index: 9999;
+  width: 52px;
+  height: 52px;
+  border: 2px solid #c9a64b;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #0b4a36, #031b16);
+  color: #f5d77e;
+  font-size: 25px;
+  box-shadow: 0 4px 18px rgba(201,166,75,.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.smart-back:active {
+  transform: scale(.90);
+}
+
 </style>
 
 <section id="home">
@@ -778,14 +802,18 @@ html[data-theme="light"] .ad-banner {
 
 
 <section id="quran" class="hidden">
- <button class="back" onclick="showPage('home')">⬅ پەڕەی سەرەکی</button>
+ 
  <h2 class="page-title">📖 سوورەتەکانی قورئان</h2>
  <input id="search" placeholder="گەڕان بە ناوی سوورەت...">
  <div id="message">تکایە چاوەڕێ بکە...</div>
  <div id="list"></div>
 
  <section id="reader" class="hidden">
-  <button class="back" id="back">⬅ گەڕانەوە بۆ سوورەتەکان</button>
+<button id="smartBackButton"
+        onclick="smartBackButton()"
+        class="smart-back">
+  ↩ گەڕانەوە
+</button>
   <h2 id="surahTitle" class="page-title"></h2>
   <div class="home-card">
    <h3>🎙️ هەڵبژاردنی قاری</h3>
@@ -1062,6 +1090,41 @@ function showPage(id) {
 }
 
 window.showPage = showPage;
+let backTapCount = 0;
+let backTapTimer = null;
+
+
+function smartBackButton() {
+  backTapCount++;
+
+  if (backTapCount === 1) {
+    backTapTimer = setTimeout(() => {
+      const reader = document.getElementById("reader");
+      const list = document.getElementById("list");
+
+      if (typeof quranAudio !== "undefined") {
+        quranAudio.pause();
+      }
+
+      if (reader) {
+        reader.classList.add("hidden");
+        reader.style.display = "none";
+      }
+
+      if (list) {
+        list.classList.remove("hidden");
+        list.style.display = "block";
+      }
+
+      backTapCount = 0;
+    }, 350);
+
+  } else if (backTapCount === 2) {
+    clearTimeout(backTapTimer);
+    backTapCount = 0;
+    showPage("home");
+  }
+}
 
 // ===============================
 // سیستەمی زمانی ئەپ
@@ -1935,16 +1998,7 @@ if (reciterSelect) {
   });
 }
 
-const backButton = document.getElementById("back");
 
-if (backButton) {
-  backButton.onclick = () => {
-    quranAudio.pause();
-
-    document.getElementById("reader").style.display = "none";
-    document.getElementById("list").style.display = "block";
-  };
-}
 
 loadSurahs();
 
