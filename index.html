@@ -2224,72 +2224,73 @@ function updateCompass(event) {
 }
 
 
+
 // ===============================
 // ئاگادارکردنەوەی کاتی نوێژ
 // ===============================
 
-function addNotificationButton() {
-  const settings = document.getElementById("settings");
-  if (!settings) return;
+const prayerNotificationToggle =
+  document.getElementById("prayerNotifications");
 
-  if (document.getElementById("notificationButton")) return;
+let lastNotificationKey =
+  localStorage.getItem("lastPrayerNotification") || "";
 
-  const button = document.createElement("button");
-  button.id = "notificationButton";
-  button.textContent = "🔔 چالاککردنی ئاگادارکردنەوەی نوێژ";
+if (prayerNotificationToggle) {
+  prayerNotificationToggle.checked =
+    localStorage.getItem("prayerNotificationsEnabled") === "true";
 
-  button.onclick = async () => {
-    if (!("Notification" in window)) {
-      alert("ئەم وێبگەڕە پشتگیری ئاگادارکردنەوە ناکات.");
-      return;
-    }
+  prayerNotificationToggle.addEventListener("change", async () => {
+    if (prayerNotificationToggle.checked) {
+      if (!("Notification" in window)) {
+        alert("ئەم وێبگەڕە پشتگیری ئاگادارکردنەوە ناکات.");
+        prayerNotificationToggle.checked = false;
+        return;
+      }
 
-    const permission = await Notification.requestPermission();
+      const permission = await Notification.requestPermission();
 
-    if (permission === "granted") {
-      alert(
-        "ئاگادارکردنەوە ڕێگەپێدرا. بۆ کارکردنی لە کاتی داخستنی ئەپ، پێویستی بە دامەزراندنی PWA و Push هەیە."
-      );
+      if (permission === "granted") {
+        localStorage.setItem("prayerNotificationsEnabled", "true");
+        alert("ئاگادارکردنەوەی نوێژ چالاک کرا.");
+      } else {
+        prayerNotificationToggle.checked = false;
+        localStorage.setItem("prayerNotificationsEnabled", "false");
+        alert("ڕێگەپێدانی ئاگادارکردنەوە پەسەند نەکرا.");
+      }
     } else {
-      alert("ڕێگەپێدان بۆ ئاگادارکردنەوە پەسەند نەکرا.");
+      localStorage.setItem("prayerNotificationsEnabled", "false");
     }
-  };
-
-  settings.appendChild(button);
+  });
 }
 
-addNotificationButton();
-
-// ئاگادارکردنەوە لە کاتی کراوەبوونی ئەپ
-
-let lastNotificationKey = "";
-
 function checkPrayerNotifications() {
+  if (!prayerNotificationToggle ||
+      !prayerNotificationToggle.checked) return;
+
   if (!prayerData || !("Notification" in window)) return;
   if (Notification.permission !== "granted") return;
 
   const now = new Date();
+
   const currentTime =
-    String(now.getHours()).padStart(2, "0") +
-    ":" +
+    String(now.getHours()).padStart(2, "0") + ":" +
     String(now.getMinutes()).padStart(2, "0");
 
-  Object.keys(prayerNames).forEach(key => {
+  ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach(key => {
     if (!prayerData[key]) return;
 
     const prayerTime = prayerData[key].substring(0, 5);
-    const notificationKey =
-      now.toDateString() + "-" + key;
+    const notificationKey = now.toDateString() + "-" + key;
 
-    if (
-      currentTime === prayerTime &&
-      lastNotificationKey !== notificationKey
-    ) {
-      new Notification("کاتی نوێژ", {
-       body: "ئێستا کاتی نوێژی " + prayerNames[key] + " هاتووە"
+    if (currentTime === prayerTime &&
+        lastNotificationKey !== notificationKey) {
+
+      new Notification("کاتی نوێژ 🕌", {
+        body: "ئێستا کاتی نوێژی " + prayerNames[key] + " هاتووە"
       });
 
       lastNotificationKey = notificationKey;
+      localStorage.setItem("lastPrayerNotification", notificationKey);
     }
   });
 }
