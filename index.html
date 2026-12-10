@@ -764,8 +764,7 @@ html[data-theme="light"] .ad-banner {
    <h2 style="color:#e7c675;margin:4px 0 10px">🕌 کاتەکانی پێنج نوێژ</h2>
    <p id="prayerDate" style="color:#e8d59e;margin:5px">چاوەڕێ بکە...</p>
    <div id="prayerTimes">کاتەکانی نوێژ بار دەکرێن...</div>
-   <button onclick="loadPrayerTimes()">📍 دیاریکردنی شوێن و نوێکردنەوە</button>
-  </div>
+  
 
   <div class="home-grid" style="
     display:grid;
@@ -2566,6 +2565,7 @@ if (appThemeSetting) {
   });
 }
 showPage("home");
+loadPrayerTimes();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
