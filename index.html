@@ -2415,5 +2415,14 @@ if ("serviceWorker" in navigator) {
 // ===============================
 
 </script>
+ <script>
+fetch("version.txt")
+  .then(response => response.text())
+  .then(version => {
+    document.getElementById("appVersion").textContent =
+      version.trim();
+  })
+  .catch(error => console.log("Version error:", error));
+</script>
 </body>
 </html>
