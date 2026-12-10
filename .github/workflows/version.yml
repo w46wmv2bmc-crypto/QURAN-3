@@ -1,0 +1,59 @@
+name: Auto App Version
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'version.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-version:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Increase version
+        run: |
+          if [ ! -f version.txt ]; then
+            echo "1.0" > version.txt
+          fi
+
+          VERSION=$(cat version.txt)
+          MAJOR=${VERSION%.*}
+          MINOR=${VERSION#*.}
+
+          if [ "$VERSION" = "10.0" ]; then
+            echo "Version limit reached."
+            exit 0
+          fi
+
+          if [ "$MINOR" -eq 9 ]; then
+            MAJOR=$((MAJOR + 1))
+            MINOR=0
+          else
+            MINOR=$((MINOR + 1))
+          fi
+
+          if [ "$MAJOR" -gt 10 ]; then
+            echo "Version limit reached."
+            exit 0
+          fi
+
+          echo "$MAJOR.$MINOR" > version.txt
+
+      - name: Save new version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add version.txt
+          git commit -m "Update app version [skip ci]" || exit 0
+          git push
