@@ -604,7 +604,50 @@ footer {
 button, .home-card {
   -webkit-tap-highlight-color: transparent;
 }
+/* ===============================
+   شێوازی ڕووناک
+================================ */
 
+html[data-theme="light"] body {
+  background: linear-gradient(135deg,#f5f1e5,#e8efea,#ffffff) !important;
+  color: #24352c !important;
+}
+
+html[data-theme="light"] header,
+html[data-theme="light"] footer {
+  background: #e6eee8 !important;
+  color: #24352c !important;
+}
+
+html[data-theme="light"] .home-card,
+html[data-theme="light"] .setting-option,
+html[data-theme="light"] .ad-banner {
+  background: #ffffff !important;
+  color: #24352c !important;
+  border-color: #c5ad70 !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.10) !important;
+}
+
+html[data-theme="light"] .home-grid h2,
+html[data-theme="light"] .home-grid p {
+  color: #294c3b !important;
+}
+
+html[data-theme="light"] select,
+html[data-theme="light"] input,
+html[data-theme="light"] textarea {
+  background: #ffffff !important;
+  color: #24352c !important;
+  border-color: #b9c9bd !important;
+}
+
+html[data-theme="light"] button {
+  color: #24352c;
+}
+
+html[data-theme="light"] .ad-banner {
+  color: #294c3b !important;
+}
 </style>
  
 
@@ -2328,6 +2371,27 @@ if (quranFontSizeSetting) {
     );
 
     applyQuranFontSize(quranFontSizeSetting.value);
+  });
+}
+ // ===============================
+// شێوازی ڕووناک و تاریک
+// ===============================
+
+const appThemeSetting = document.getElementById("appTheme");
+
+function applyAppTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("appTheme", theme);
+}
+
+if (appThemeSetting) {
+  const savedTheme = localStorage.getItem("appTheme") || "dark";
+
+  appThemeSetting.value = savedTheme;
+  applyAppTheme(savedTheme);
+
+  appThemeSetting.addEventListener("change", function () {
+    applyAppTheme(this.value);
   });
 }
 showPage("home");
