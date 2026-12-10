@@ -721,39 +721,29 @@ html[data-theme="light"] .ad-banner {
   right: 16px;
   z-index: 9999;
 
-  width: 150px;
-  height: 56px;
+  width: 112px;
+  height: 44px;
 
-  border: 2px solid #ffe39a;
-  border-radius: 22px;
+  border: 1.5px solid #f5d77e;
+  border-radius: 14px;
 
-  background: linear-gradient(
-    145deg,
-    #ffe9a6 0%,
-    #d6a83e 45%,
-    #a97820 100%
-  );
+  background: linear-gradient(145deg, #f5d77e, #bd9135);
+  color: #062b20;
 
-  color: #08291f;
-  font-size: 19px;
-  font-weight: 900;
-
-  box-shadow:
-    0 5px 18px rgba(218, 175, 67, .45),
-    inset 0 2px 5px rgba(255,255,255,.5);
+  font-size: 15px;
+  font-weight: bold;
 
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
 
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 3px 12px rgba(201,166,75,.35);
+  white-space: nowrap;
+  padding: 0;
 }
 
 .smart-back:active {
-  transform: scale(.94);
-  box-shadow: 0 2px 9px rgba(218,175,67,.3);
+  transform: scale(.96);
 }
 
 </style>
@@ -822,7 +812,8 @@ html[data-theme="light"] .ad-banner {
  <button id="smartBackButton"
         onclick="smartBackButton()"
         class="smart-back">
-  ↶
+  ⬅ گەڕانەوە
+</button>
 </button>
  <h2 class="page-title">📖 سوورەتەکانی قورئان</h2>
  <input id="search" placeholder="گەڕان بە ناوی سوورەت...">
@@ -1113,33 +1104,25 @@ let backTapTimer = null;
 
 
 function smartBackButton() {
-  backTapCount++;
+  const reader = document.getElementById("reader");
+  const list = document.getElementById("list");
 
-  if (backTapCount === 1) {
-    backTapTimer = setTimeout(() => {
-      const reader = document.getElementById("reader");
-      const list = document.getElementById("list");
+  if (reader && !reader.classList.contains("hidden") &&
+      reader.style.display !== "none") {
 
-      if (typeof quranAudio !== "undefined") {
-        quranAudio.pause();
-      }
+    if (typeof quranAudio !== "undefined") {
+      quranAudio.pause();
+    }
 
-      if (reader) {
-        reader.classList.add("hidden");
-        reader.style.display = "none";
-      }
+    reader.classList.add("hidden");
+    reader.style.display = "none";
 
-      if (list) {
-        list.classList.remove("hidden");
-        list.style.display = "block";
-      }
+    if (list) {
+      list.classList.remove("hidden");
+      list.style.display = "block";
+    }
 
-      backTapCount = 0;
-    }, 350);
-
-  } else if (backTapCount === 2) {
-    clearTimeout(backTapTimer);
-    backTapCount = 0;
+  } else {
     showPage("home");
   }
 }
