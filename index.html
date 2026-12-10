@@ -1099,17 +1099,16 @@ function showPage(id) {
 }
 
 window.showPage = showPage;
-let backTapCount = 0;
-let backTapTimer = null;
 
+
+
+let isReadingSurah = false;
 
 function smartBackButton() {
   const reader = document.getElementById("reader");
   const list = document.getElementById("list");
 
-  if (reader && !reader.classList.contains("hidden") &&
-      reader.style.display !== "none") {
-
+  if (isReadingSurah) {
     if (typeof quranAudio !== "undefined") {
       quranAudio.pause();
     }
@@ -1117,11 +1116,10 @@ function smartBackButton() {
     reader.classList.add("hidden");
     reader.style.display = "none";
 
-    if (list) {
-      list.classList.remove("hidden");
-      list.style.display = "block";
-    }
+    list.classList.remove("hidden");
+    list.style.display = "block";
 
+    isReadingSurah = false;
   } else {
     showPage("home");
   }
@@ -1739,7 +1737,7 @@ if (searchInput) {
 
 async function openSurah(surah) {
   currentSurah = surah;
-
+isReadingSurah = true;
   const list = document.getElementById("list");
   const reader = document.getElementById("reader");
   const title = document.getElementById("surahTitle");
