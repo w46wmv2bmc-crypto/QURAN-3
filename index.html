@@ -2608,40 +2608,6 @@ if (appThemeSetting) {
 showPage("home");
 loadPrayerTimes();
 
-function showWelcome() {
-  const welcome = document.getElementById("welcomeScreen");
-  if (!welcome) return;
-
-  welcome.style.display = "flex";
-
-  document.querySelectorAll("body > section").forEach(page => {
-    page.classList.add("hidden");
-    page.style.display = "none";
-  });
-
-  setTimeout(() => {
-    welcome.style.display = "none";
-    showPage("home");
-  }, 5000);
-}
-
-let appHiddenAt = null;
-
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    appHiddenAt = Date.now();
-  } else if (appHiddenAt !== null) {
-    const awayTime = Date.now() - appHiddenAt;
-    appHiddenAt = null;
-
-    if (awayTime >= 60000) {
-      showWelcome();
-    }
-  }
-});
-
-showWelcome();
-
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
