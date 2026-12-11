@@ -655,6 +655,40 @@ html[data-theme="light"] .ad-banner {
 </head>
 <body>
 
+<div id="welcomeScreen" style="
+ position:fixed;
+ inset:0;
+ z-index:99999;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:25px;
+ background:
+ radial-gradient(circle at 50% 25%,#14543c,#031710 70%);
+ color:#fff0bd;
+">
+ <div style="font-size:65px;color:#e7c675">۞</div>
+
+ <img src="47AB7A00-635D-4A80-A6FB-42205ED929D8.jpeg"
+ style="width:115px;height:115px;object-fit:contain;margin:15px 0">
+
+ <h1 style="font-family:'Amiri Quran',serif;font-size:38px;color:#ffe6a0">
+  قورئانی پیرۆز
+ </h1>
+
+ <h2 style="color:#e7c675">بەخێربێیت 🌙</h2>
+
+ <p style="line-height:2;color:#f5e9c8">
+  خوێندنەوە، وەرگێڕان، زیکر، بانگ و قیبلەنما
+ </p>
+
+ <div style="color:#e7c675;font-size:22px;margin-top:20px">
+  ✦ ۞ ✦
+ </div>
+</div>
+
 
 <header>
  <button class="top-setting" onclick="showPage('settings')">⚙️ ڕێکخستن</button>
@@ -2573,6 +2607,40 @@ if (appThemeSetting) {
 }
 showPage("home");
 loadPrayerTimes();
+
+function showWelcome() {
+  const welcome = document.getElementById("welcomeScreen");
+  if (!welcome) return;
+
+  welcome.style.display = "flex";
+
+  document.querySelectorAll("body > section").forEach(page => {
+    page.classList.add("hidden");
+    page.style.display = "none";
+  });
+
+  setTimeout(() => {
+    welcome.style.display = "none";
+    showPage("home");
+  }, 5000);
+}
+
+let appHiddenAt = null;
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    appHiddenAt = Date.now();
+  } else if (appHiddenAt !== null) {
+    const awayTime = Date.now() - appHiddenAt;
+    appHiddenAt = null;
+
+    if (awayTime >= 60000) {
+      showWelcome();
+    }
+  }
+});
+
+showWelcome();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
