@@ -1248,12 +1248,37 @@ if (adhanSetting) {
 // بەشی تەسبیح
 // ===============================
 
+
 const tasbihItems = [
-  { text: "سُبْحَانَ اللَّهِ", target: 100 },
-  { text: "الْحَمْدُ لِلَّهِ", target: 100 },
-  { text: "اللَّهُ أَكْبَرُ", target: 100 },
+  // تەسبیح و تەحمید
+  { text: "سُبْحَانَ اللَّهِ", target: 33 },
+  { text: "الْحَمْدُ لِلَّهِ", target: 33 },
+  { text: "اللَّهُ أَكْبَرُ", target: 34 },
+  { text: "لَا إِلَهَ إِلَّا اللَّهُ", target: 100 },
+  { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", target: 100 },
+  { text: "سُبْحَانَ اللَّهِ الْعَظِيمِ", target: 100 },
+
+  // ئیستیغفار
   { text: "أَسْتَغْفِرُ اللَّهَ", target: 100 },
-  { text: "لَا إِلَهَ إِلَّا اللَّهُ", target: 100 }
+  { text: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", target: 100 },
+  { text: "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ", target: 100 },
+  { text: "اللَّهُمَّ اغْفِرْ لِي", target: 100 },
+
+  // زیکری تەوحید
+  { text: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", target: 100 },
+  { text: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", target: 100 },
+  { text: "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ", target: 100 },
+
+  // سەڵاوات
+  { text: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ", target: 100 },
+  { text: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ", target: 100 },
+
+  // زیکرەکانی تر
+  { text: "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ", target: 100 },
+  { text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ", target: 100 },
+  { text: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", target: 100 },
+  { text: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", target: 100 },
+  { text: "رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا", target: 100 }
 ];
 
 function renderTasbih() {
@@ -1262,7 +1287,7 @@ function renderTasbih() {
 
   container.innerHTML = "";
 
-  tasbihItems.forEach((item, index) => {
+  tasbihItems.forEach((item) => {
     const card = document.createElement("div");
     card.className = "card";
 
@@ -1281,10 +1306,9 @@ function renderTasbih() {
     add.textContent = "📿 زیادکردن";
 
     add.onclick = () => {
-      count++;
+      if (count < item.target) count++;
       number.textContent = count;
       progress.textContent = count + " / " + item.target;
-
       if (navigator.vibrate) navigator.vibrate(30);
     };
 
@@ -1301,6 +1325,7 @@ function renderTasbih() {
     container.appendChild(card);
   });
 }
+
 
 renderTasbih();
 
