@@ -2055,16 +2055,17 @@ let quranAudioButton = null;
 async function playSurahAudio(surah, button) {
   if (quranAudioButton === button && !quranAudio.paused) {
     quranAudio.pause();
-    button.textContent = "▶️ بەردەوامبوون";
-    return;
-  }
+    button.textContent = "▶️";
+return;
+}
+
 if (quranAudioButton === button && quranAudio.paused && quranAudio.src) {
   quranAudio.play()
     .then(() => {
-      button.textContent = "⏸️ وەستاندن";
+      button.textContent = "⏸️";
     })
     .catch(() => {
-      button.textContent = "▶️ بەردەوامبوون";
+      button.textContent = "▶️";
     });
   return;
 }
