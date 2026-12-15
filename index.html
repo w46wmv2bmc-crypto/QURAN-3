@@ -684,7 +684,36 @@ html[data-theme="light"] .ad-banner {
   transform: scale(.94);
   box-shadow: 0 0 18px rgba(201,166,75,.5);
 }
+/* Premium Quran Audio Control */
+.quran-audio-control {
+  position: sticky;
+  top: 8px;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+  pointer-events: none;
+}
 
+.quran-audio-control button {
+  pointer-events: auto;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #c9a64b;
+  background: linear-gradient(145deg, #0b4935, #02130f);
+  color: #fff4d2;
+  font-size: 22px;
+  box-shadow: 0 0 14px rgba(201,166,75,.35);
+  cursor: pointer;
+}
+
+.ayah-playing {
+  border: 2px solid #c9a64b !important;
+  background: linear-gradient(145deg, #174b36, #06251b) !important;
+  box-shadow: 0 0 18px rgba(201,166,75,.3);
+  transition: background .3s, box-shadow .3s;
+}
 </style>
  
 
@@ -1868,7 +1897,17 @@ isReadingSurah = true;
     }
 
     verses.innerHTML = "";
+const audioControl = document.createElement("div");
+audioControl.className = "quran-audio-control";
 
+const audioButton = document.createElement("button");
+audioButton.textContent = "▶️";
+audioButton.title = "دەنگی تەواوی سوورەت";
+
+audioButton.onclick = () => playSurahAudio(surah, audioButton);
+
+audioControl.appendChild(audioButton);
+reader.insertBefore(audioControl, verses);
     arabicAyahs.forEach((ayah) => {
       const translation = translations.find(item =>
         Number(item.aya) === ayah.numberInSurah
@@ -1899,31 +1938,49 @@ arabic.style.direction = "rtl";
       ayahAudioButton.textContent = "▶️ دەنگی ئەم ئایەتە";
 
       ayahAudioButton.onclick = async () => {
-        if (window.currentAyahAudio) {
-          window.currentAyahAudio.pause();
-        }
+  if (window.currentAyahAudio) {
+    window.currentAyahAudio.pause();
 
-        const audio = new Audio(
-          `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${ayah.number}.mp3`
-        );
+    if (window.currentAyahAudioButton) {
+      window.currentAyahAudioButton.textContent = "▶️ دەنگی ئەم ئایەتە";
+    }
+  }
 
-        window.currentAyahAudio = audio;
-        ayahAudioButton.textContent = "⏸️ لە پەخشکردندایە";
+  quranAudio.pause();
 
-        audio.onended = () => {
-          ayahAudioButton.textContent = "▶️ دەنگی ئەم ئایەتە";
-        };
+  if (quranAudioButton) {
+    quranAudioButton.textContent = "▶️";
+    quranAudioButton = null;
+  }
 
-        audio.onerror = () => {
-          ayahAudioButton.textContent = "▶️ دووبارە هەوڵ بدەرەوە";
-        };
+  document.querySelectorAll("#verses .ayah-playing")
+    .forEach(card => card.classList.remove("ayah-playing"));
 
-        try {
-          await audio.play();
-        } catch (error) {
-          ayahAudioButton.textContent = "▶️ دووبارە هەوڵ بدەرەوە";
-        }
-      };
+  const audio = new Audio(
+    `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${ayah.number}.mp3`
+  );
+
+  window.currentAyahAudio = audio;
+  window.currentAyahAudioButton = ayahAudioButton;
+
+  ayahAudioButton.textContent = "⏸️ لە پەخشکردندایە";
+
+  audio.onended = () => {
+    ayahAudioButton.textContent = "▶️ دەنگی ئەم ئایەتە";
+    window.currentAyahAudio = null;
+    window.currentAyahAudioButton = null;
+  };
+
+  audio.onerror = () => {
+    ayahAudioButton.textContent = "▶️ دووبارە هەوڵ بدەرەوە";
+  };
+
+  try {
+    await audio.play();
+  } catch (error) {
+    ayahAudioButton.textContent = "▶️ دووبارە هەوڵ بدەرەوە";
+  }
+};
 
       const saveButton = document.createElement("button");
 saveButton.textContent = "🔖 پاراستنی ئەم ئایەتە";
@@ -1946,11 +2003,7 @@ card.append(arabic, number, kurdish, ayahAudioButton, saveButton);
 verses.appendChild(card);
 });
 
-    const audioButton = document.createElement("button");
-    audioButton.textContent = "▶️ دەنگی خوێندنەوە";
-    audioButton.onclick = () => playSurahAudio(surah, audioButton);
-
-    verses.appendChild(audioButton);
+    
 const setting = document.getElementById("saveLastAyah");
 const savedSurah = localStorage.getItem("lastReadSurah");
 const savedAyah = localStorage.getItem("lastReadAyah");
@@ -2053,28 +2106,47 @@ function playNextQuranAyah() {
   if (!quranAudioButton) return;
 
   if (quranAudioIndex >= quranAudioAyahs.length) {
-    quranAudioButton.textContent = "▶️ دەنگی خوێندنەوە";
+    quranAudioButton.textContent = "▶️";
     quranAudioButton = null;
+
+    document.querySelectorAll("#verses .ayah-playing")
+      .forEach(card => card.classList.remove("ayah-playing"));
+
     return;
   }
 
   const ayah = quranAudioAyahs[quranAudioIndex];
   quranAudioIndex++;
 
+  document.querySelectorAll("#verses .ayah-playing")
+    .forEach(card => card.classList.remove("ayah-playing"));
+
+  const currentCard = document.getElementById(
+    "ayah-" + ayah.numberInSurah
+  );
+
+  if (currentCard) {
+    currentCard.classList.add("ayah-playing");
+    currentCard.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+
   if (quranAudio.src !== ayah.audio) {
-  quranAudio.src = ayah.audio;
-  quranAudio.currentTime = 0;
-}
+    quranAudio.src = ayah.audio;
+    quranAudio.currentTime = 0;
+  }
 
   quranAudio.play()
     .then(() => {
       if (quranAudioButton) {
-        quranAudioButton.textContent = "⏸️ وەستاندن";
+        quranAudioButton.textContent = "⏸️";
       }
     })
     .catch(() => {
       if (quranAudioButton) {
-        quranAudioButton.textContent = "▶️ بەردەوامبوون";
+        quranAudioButton.textContent = "▶️";
       }
     });
 }
